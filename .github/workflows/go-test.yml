@@ -40,9 +40,9 @@ jobs:
 
       - name: Unit tests (API version)
         run: |
-          go test ./model/common/response/ ./middleware/ \
-            -run 'APIVersion|Registered|DeleteKeysFromItems|Version' \
-            -count=1 -v
+          # 直接跑整包，不用 -run 过滤：过滤式写法在测试文件不存在时会以
+          # "no tests to run" 静默通过，等于门禁失效。
+          go test ./model/common/response/ ./middleware/ -count=1 -v
 
       # 全量单测不阻断：存量用例里有依赖本地数据/网络的，失败原因常常与本次改动无关。
       # 但输出保留在日志里，便于判断是否为自己引入的回归。

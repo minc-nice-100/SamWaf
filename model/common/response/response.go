@@ -38,8 +38,6 @@ const (
 const HeaderKeyID = "X-Key-Id"
 
 func Result(code int, data interface{}, msg string, c *gin.Context) {
-	data = rewriteForDeclaredVersion(c, data)
-
 	// OpenAPI 请求直接返回明文 JSON，不做 AES 加密
 	if isOpenApi, exists := c.Get("is_openapi"); exists && isOpenApi == true {
 		c.JSON(http.StatusOK, Response{
@@ -93,7 +91,7 @@ func Result(code int, data interface{}, msg string, c *gin.Context) {
 func OkWithPlainData(data interface{}, c *gin.Context) {
 	c.JSON(http.StatusOK, Response{
 		SUCCESS,
-		rewriteForDeclaredVersion(c, data),
+		data,
 		"查询成功",
 	})
 }
